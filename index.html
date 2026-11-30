@@ -2,199 +2,225 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة العلوم الفيزيائية</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منصة العلوم الفيزيائية | نتعلم ونكتشف</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: Tahoma, Arial, sans-serif;
-      background: #f7f5fc;
-      color: #29213d;
-      line-height: 1.8;
-    }
-
-    header {
-      background: white;
-      padding: 18px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      box-shadow: 0 2px 10px #00000010;
-    }
-
-    .logo {
-      color: #6636a5;
-      font-size: 23px;
-      font-weight: bold;
-    }
-
-    nav a {
-      text-decoration: none;
-      color: #44365c;
-      margin: 0 10px;
-      font-size: 14px;
-    }
-
-    .hero {
-      text-align: center;
-      padding: 75px 20px;
-      background: linear-gradient(135deg, #6636a5, #9b70ce);
-      color: white;
-    }
-
-    .hero h1 {
-      font-size: 34px;
-      margin-bottom: 15px;
-    }
-
-    .hero p {
-      font-size: 17px;
-      margin-bottom: 25px;
-    }
-
-    .hero a {
-      display: inline-block;
-      background: white;
-      color: #6636a5;
-      padding: 11px 25px;
-      border-radius: 25px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    .section {
-      padding: 50px 7%;
-      text-align: center;
-    }
-
-    .section h2 {
-      color: #6636a5;
-      margin-bottom: 25px;
-      font-size: 27px;
-    }
-
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .card {
-      background: white;
-      padding: 25px 18px;
-      border-radius: 15px;
-      box-shadow: 0 4px 15px #0000000d;
-    }
-
-    .card .icon {
-      font-size: 38px;
-    }
-
-    .card h3 {
-      color: #6636a5;
-      margin: 10px 0;
-    }
-
-    .card p {
-      color: #6c6479;
-      font-size: 14px;
-    }
-
-    footer {
-      background: #392052;
-      color: white;
-      text-align: center;
-      padding: 25px;
-      margin-top: 30px;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-        text-align: center;
-      }
-
-      .hero h1 {
-        font-size: 26px;
-      }
-
-      nav a {
-        display: inline-block;
-        margin: 4px;
-      }
-    }
-  </style>
+:root {
+  --purple:#6545b8;
+  --purple-dark:#422879;
+  --teal:#16b8b0;
+  --orange:#ffad45;
+  --ink:#292440;
+  --muted:#77738b;
+  --bg:#f8f7fc;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Cairo',sans-serif;
+  background:var(--bg);color:var(--ink);
+  line-height:1.8;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+header{
+  background:#fff;position:sticky;top:0;z-index:10;
+  box-shadow:0 3px 20px #30204b0c;
+}
+nav{min-height:76px;display:flex;align-items:center;
+justify-content:space-between;gap:20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;color:var(--purple)}
+.logo-icon{background:#eee8ff;border-radius:14px;padding:8px;font-size:25px}
+.nav-links{display:flex;gap:25px;font-size:14px;font-weight:700}
+.nav-links a:hover{color:var(--teal)}
+.nav-btn{background:var(--purple);color:white;padding:10px 19px;border-radius:13px;font-size:14px;font-weight:700}
+.hero{padding:65px 0 75px;overflow:hidden;
+background:radial-gradient(circle at 10% 20%,#dff8f4 0,transparent 28%),
+linear-gradient(120deg,#f1eaff,#faf8ff 55%,#fff3e3)}
+.hero-inner{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:30px}
+.tag{display:inline-block;background:#e4f8f5;color:#087e78;padding:6px 15px;border-radius:30px;font-size:13px;font-weight:800}
+h1{font-size:clamp(34px,5vw,55px);line-height:1.45;margin:18px 0;color:var(--purple-dark);font-weight:900}
+h1 span{color:var(--teal)}
+.hero p{color:var(--muted);font-size:17px;max-width:550px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+.btn{padding:13px 23px;border-radius:14px;font-weight:800;display:inline-block;transition:.25s}
+.btn:hover{transform:translateY(-4px)}
+.primary{background:var(--purple);color:#fff;box-shadow:0 8px 20px #6545b833}
+.secondary{background:white;color:var(--purple);border:1px solid #e5def5}
+.hero-art{min-height:300px;display:grid;place-items:center;position:relative}
+.orbit{width:275px;height:275px;border:2px dashed #b8a5e8;border-radius:50%;display:grid;place-items:center;position:relative}
+.atom{font-size:115px;background:white;width:190px;height:190px;border-radius:50%;display:grid;place-items:center;box-shadow:0 15px 45px #6545b826}
+.float{position:absolute;background:#fff;padding:12px 17px;border-radius:17px;box-shadow:0 8px 25px #34235c18;font-size:27px;animation:up 3s ease-in-out infinite}
+.f1{top:15px;right:5px}.f2{bottom:20px;left:0;animation-delay:1s}.f3{top:50%;left:-20px;animation-delay:1.5s}
+@keyframes up{50%{transform:translateY(-12px)}}
+section{padding:65px 0}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head h2{font-size:30px;font-weight:900;color:var(--purple-dark)}
+.section-head p{color:var(--muted);margin-top:5px}
+.spaces{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.space{padding:28px;border-radius:24px;display:flex;align-items:center;gap:18px;transition:.25s}
+.space:hover,.card:hover{transform:translateY(-6px)}
+.student{background:#e9f8f6}
+.teacher{background:#f0eaff}
+.space-icon{font-size:45px;background:#ffffffb8;padding:14px;border-radius:20px}
+.space h3{font-size:22px;margin-bottom:4px}
+.space p{color:var(--muted);font-size:14px}
+.space a{display:inline-block;margin-top:10px;font-weight:800;color:var(--purple)}
+.levels{background:#fff}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}
+.card{padding:22px 15px;border-radius:21px;text-align:center;background:#fff;border:1px solid #eeeaf5;box-shadow:0 7px 22px #35245c08;transition:.25s}
+.card .emoji{font-size:40px}
+.card h3{margin:8px 0 3px;font-size:18px}
+.card p{font-size:13px;color:var(--muted)}
+.card a{display:inline-block;margin-top:13px;color:var(--purple);font-weight:800;font-size:14px}
+.c1{border-bottom:4px solid #ffb45b}
+.c2{border-bottom:4px solid #21b9ad}
+.c3{border-bottom:4px solid #9c7ae5}
+.c4{border-bottom:4px solid #f18a9a}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feature{background:white;border-radius:20px;padding:25px;border:1px solid #eeeaf5}
+.feature-icon{font-size:34px}
+.feature h3{margin:10px 0 5px}
+.feature p{color:var(--muted);font-size:14px}
+.cta{background:linear-gradient(120deg,var(--purple-dark),var(--purple));color:white;border-radius:28px;padding:38px;text-align:center}
+.cta h2{font-size:27px}
+.cta p{opacity:.85;margin:8px 0 20px}
+.cta .btn{background:white;color:var(--purple)}
+footer{background:#292440;color:#fff;padding:30px 0;text-align:center}
+footer p{font-size:13px;color:#d0cadd}
+footer strong{color:#fff}
+@media(max-width:760px){
+ .nav-links{display:none}
+ .hero-inner{grid-template-columns:1fr;text-align:center}
+ .hero p{margin:auto}
+ .hero-actions{justify-content:center}
+ .hero-art{min-height:270px}
+ .spaces{grid-template-columns:1fr}
+ .cards{grid-template-columns:repeat(2,1fr)}
+ .features{grid-template-columns:1fr}
+ .space{padding:20px}
+}
+</style>
 </head>
-
 <body>
 
-  <header>
-    <div class="logo">⚛ منصة العلوم الفيزيائية</div>
+<header>
+ <div class="container">
+  <nav>
+   <a class="logo" href="#"><span class="logo-icon">⚛️</span> منصة العلوم الفيزيائية</a>
+   <div class="nav-links">
+    <a href="#home">الرئيسية</a>
+    <a href="#spaces">فضاء التلميذ والأستاذ</a>
+    <a href="#levels">المستويات</a>
+    <a href="#library">المكتبة</a>
+   </div>
+   <a class="nav-btn" href="#levels">ابدأ التعلم ←</a>
+  </nav>
+ </div>
+</header>
 
-    <nav>
-      <a href="#home">الرئيسية</a>
-      <a href="#student">التلميذ</a>
-      <a href="#teacher">الأستاذ</a>
-      <a href="#activities">الأنشطة</a>
-    </nav>
-  </header>
+<main>
+<section class="hero" id="home">
+ <div class="container hero-inner">
+  <div>
+   <span class="tag">✨ اكتشف متعة العلوم</span>
+   <h1>الفيزياء ليست صعبة...<br><span>اكتشفها معنا!</span></h1>
+   <p>رحلتك نحو فهم العلوم الفيزيائية تبدأ هنا. دروس مبسطة، تمارين تطبيقية، تجارب وأنشطة تفاعلية للتلميذ والأستاذ.</p>
+   <div class="hero-actions">
+    <a class="btn primary" href="#levels">🚀 اكتشف دروسك</a>
+    <a class="btn secondary" href="#spaces">اكتشف المنصة</a>
+   </div>
+  </div>
+  <div class="hero-art">
+   <div class="orbit">
+    <div class="atom">⚛️</div>
+    <span class="float f1">🪐</span>
+    <span class="float f2">🔬</span>
+    <span class="float f3">💡</span>
+   </div>
+  </div>
+ </div>
+</section>
 
-  <section class="hero" id="home">
-    <h1>مرحباً بك في عالم الفيزياء</h1>
-
-    <p>
-      فضاؤك التعليمي لاكتشاف العلوم الفيزيائية
-      والتعلم بطريقة ممتعة وتفاعلية
-    </p>
-
-    <a href="#student">اكتشف فضاءات المنصة</a>
-  </section>
-
-  <section class="section">
-    <h2>ماذا تقدم لك منصتنا؟</h2>
-
-    <div class="cards">
-
-      <div class="card" id="student">
-        <div class="icon">📚</div>
-        <h3>فضاء التلميذ</h3>
-        <p>دروس وملخصات وتمارين مع حلولها لجميع مستويات التعليم المتوسط.</p>
-      </div>
-
-      <div class="card" id="teacher">
-        <div class="icon">👩‍🏫</div>
-        <h3>فضاء الأستاذ</h3>
-        <p>مذكرات ووثائق تربوية وأنشطة وموارد تعليمية.</p>
-      </div>
-
-      <div class="card" id="activities">
-        <div class="icon">🧪</div>
-        <h3>الأنشطة التفاعلية</h3>
-        <p>اختبارات وألعاب ومحاكاة لتبسيط المفاهيم الفيزيائية.</p>
-      </div>
-
-      <div class="card">
-        <div class="icon">📂</div>
-        <h3>المكتبة الرقمية</h3>
-        <p>موارد تعليمية وملفات قابلة للتحميل والطباعة.</p>
-      </div>
-
+<section id="spaces">
+ <div class="container">
+  <div class="section-head">
+   <h2>مساحتك التعليمية</h2>
+   <p>كل ما تحتاجه للتعلم والتدريس في مكان واحد</p>
+  </div>
+  <div class="spaces">
+   <div class="space student">
+    <div class="space-icon">🎒</div>
+    <div>
+     <h3>فضاء التلميذ</h3>
+     <p>تعلم، تدرب، اختبر معلوماتك واكتشف أسرار الفيزياء.</p>
+     <a href="#levels">اكتشف فضاء التلميذ ←</a>
     </div>
-  </section>
+   </div>
+   <div class="space teacher">
+    <div class="space-icon">👩‍🏫</div>
+    <div>
+     <h3>فضاء الأستاذ</h3>
+     <p>مذكرات، وثائق تربوية، موارد وأنشطة تعليمية.</p>
+     <a href="#library">اكتشف فضاء الأستاذ ←</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
 
-  <footer>
-    <p>منصة العلوم الفيزيائية للتعليم المتوسط في الجزائر</p>
-    <p>جميع الحقوق محفوظة © 2026</p>
-  </footer>
+<section class="levels" id="levels">
+ <div class="container">
+  <div class="section-head">
+   <h2>اختر مستواك الدراسي</h2>
+   <p>ابدأ رحلتك العلمية حسب مستواك في التعليم المتوسط</p>
+  </div>
+  <div class="cards">
+   <div class="card c1"><div class="emoji">🌱</div><h3>الأولى متوسط</h3><p>اكتشف أساسيات العلوم</p><a href="#library">اكتشف المستوى ←</a></div>
+   <div class="card c2"><div class="emoji">🔭</div><h3>الثانية متوسط</h3><p>تعلم واكتشف المزيد</p><a href="#library">اكتشف المستوى ←</a></div>
+   <div class="card c3"><div class="emoji">⚡</div><h3>الثالثة متوسط</h3><p>افهم وطبق المفاهيم</p><a href="#library">اكتشف المستوى ←</a></div>
+   <div class="card c4"><div class="emoji">🚀</div><h3>الرابعة متوسط</h3><p>استعد لشهادة التعليم المتوسط</p><a href="#library">اكتشف المستوى ←</a></div>
+  </div>
+ </div>
+</section>
 
+<section id="library">
+ <div class="container">
+  <div class="section-head">
+   <h2>ماذا ستجد في منصتنا؟</h2>
+   <p>موارد متنوعة تجعل التعلم أسهل وأكثر متعة</p>
+  </div>
+  <div class="features">
+   <div class="feature"><div class="feature-icon">📚</div><h3>دروس وملخصات</h3><p>محتوى منظم ومبسط يساعدك على فهم الدروس ومراجعتها.</p></div>
+   <div class="feature"><div class="feature-icon">📝</div><h3>تمارين وحلول</h3><p>تدرب على حل المسائل وتحقق من إجاباتك خطوة بخطوة.</p></div>
+   <div class="feature"><div class="feature-icon">🧪</div><h3>تجارب تفاعلية</h3><p>اكتشف الظواهر الفيزيائية من خلال أنشطة وتجارب ممتعة.</p></div>
+   <div class="feature"><div class="feature-icon">🎯</div><h3>اختبر نفسك</h3><p>اختبارات قصيرة وتحديات لتقييم مكتسباتك.</p></div>
+   <div class="feature"><div class="feature-icon">📂</div><h3>مكتبة رقمية</h3><p>ملفات ووثائق قابلة للتحميل والمراجعة.</p></div>
+   <div class="feature"><div class="feature-icon">👩‍🏫</div><h3>موارد الأستاذ</h3><p>مذكرات ووثائق وأنشطة تساعد الأستاذ في عمله.</p></div>
+  </div>
+ </div>
+</section>
+
+<section>
+ <div class="container">
+  <div class="cta">
+   <h2>العلم يبدأ بسؤال! 💡</h2>
+   <p>كن فضولياً، جرب، اكتشف، وتعلم شيئاً جديداً كل يوم.</p>
+   <a class="btn" href="#levels">هيا نبدأ رحلتنا</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer>
+ <div class="container">
+  <strong>⚛️ منصة العلوم الفيزيائية</strong>
+  <p>فضاء للتعلم والاكتشاف والإبداع في العلوم الفيزيائية</p>
+  <p>© 2026 جميع الحقوق محفوظة</p>
+ </div>
+</footer>
 </body>
 </html>
