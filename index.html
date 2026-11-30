@@ -5,7 +5,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>منصة العلوم الفيزيائية | نتعلم ونكتشف</title>
-<style>
+
+.level-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  transition: transform 0.3s ease;
+}
+
+.card:hover .level-img {
+  transform: scale(1.04);
+}
+
+  <style>
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
 
 :root {
@@ -178,12 +192,34 @@ footer strong{color:#fff}
    <h2>اختر مستواك الدراسي</h2>
    <p>ابدأ رحلتك العلمية حسب مستواك في التعليم المتوسط</p>
   </div>
-  <div class="cards">
-   <div class="card c1"><div class="emoji">🌱</div><h3>الأولى متوسط</h3><p>اكتشف أساسيات العلوم</p><a href="#library">اكتشف المستوى ←</a></div>
-   <div class="card c2"><div class="emoji">🔭</div><h3>الثانية متوسط</h3><p>تعلم واكتشف المزيد</p><a href="#library">اكتشف المستوى ←</a></div>
-   <div class="card c3"><div class="emoji">⚡</div><h3>الثالثة متوسط</h3><p>افهم وطبق المفاهيم</p><a href="#library">اكتشف المستوى ←</a></div>
-   <div class="card c4"><div class="emoji">🚀</div><h3>الرابعة متوسط</h3><p>استعد لشهادة التعليم المتوسط</p><a href="#library">اكتشف المستوى ←</a></div>
-  </div>
+ 
+<div class="card c1">
+  <img src="level1.png" alt="الأولى متوسط" class="level-img">
+  <h3>الأولى متوسط</h3>
+  <p>الخلائط والكهرباء والطاقة</p>
+  <a href="#library">اكتشف المستوى ←</a>
+</div>
+
+<div class="card c2">
+  <img src="level2.png" alt="الثانية متوسط" class="level-img">
+  <h3>الثانية متوسط</h3>
+  <p>تحولات المادة والحركة والمغناطيسية</p>
+  <a href="#library">اكتشف المستوى ←</a>
+</div>
+
+<div class="card c3">
+  <img src="level3.png" alt="الثالثة متوسط" class="level-img">
+  <h3>الثالثة متوسط</h3>
+  <p>التفاعلات الكيميائية والطاقة والضوء</p>
+  <a href="#library">اكتشف المستوى ←</a>
+</div>
+
+<div class="card c4">
+  <img src="level4.png" alt="الرابعة متوسط" class="level-img">
+  <h3>الرابعة متوسط</h3>
+  <p>الكهرباء والمادة والميكانيك والضوء</p>
+  <a href="#library">اكتشف المستوى ←</a>
+</div>
  </div>
 </section>
 
